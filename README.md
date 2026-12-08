@@ -95,3 +95,12 @@ docs/                          صور المعاينة
 - **الخرائط الأساسية:** © OpenStreetMap contributors، © CARTO، صور Esri World Imagery، © OpenTopoMap (CC-BY-SA)، وفق شروط استخدام كل منها.
 - **المكتبات:** [Leaflet](https://leafletjs.com) (BSD-2-Clause)، [Leaflet.heat](https://github.com/Leaflet/Leaflet.heat) (BSD-2-Clause)، أيقونات [Tabler](https://tabler.io/icons) (MIT)، خط [IBM Plex Sans Arabic](https://github.com/IBM/plex) (SIL OFL 1.1).
 - لا يستخدم النموذج أي شعارات رسمية.
+
+
+## مؤشرات رسمية (بيانات حقيقية)
+
+لوحة «مؤشرات رسمية للمنطقة» تعرض أرقام منطقة جازان من **داتا السعودية** (وزارة الاقتصاد والتخطيط): السكان والأسر، وسوق العمل، والخدمات والبنية التحتية. كل رقم يظهر مع سنته، وهي منقولة كما وردت دون تعديل.
+
+- الملف: `assets/data/open-data.json` (ثم أعد توليد `data.js`).
+- المصدر: https://datasaudi.sa/en/region/jazan — تاريخ الاطلاع 2026-12-08.
+- لم تُضَف أرقام المحافظات لأن الجدول المتاح من الهيئة العامة للإحصاء يعود لتعداد 2010 وتعذّرت قراءته بدقة. عند توفر ملف CSV حديث من بوابة البيانات المفتوحة (https://open.data.gov.sa) يمكن إضافته إلى الملف نفسه بالصيغة ذاتها.

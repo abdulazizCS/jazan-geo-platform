@@ -233,3 +233,15 @@ body.touring .buffer-card { max-height: calc(100% - 290px); overflow-y: auto; }
   body.touring .drawer, body.touring .buffer-card { bottom: 250px; max-height: 36vh; }
   .chat { max-height: 34vh; }
 }
+
+/* مؤشرات رسمية */
+.badge-ok { background: #e3f6ec; color: #17794c; }
+.od-group { background: #fff; border-radius: 10px; margin-bottom: 6px; box-shadow: 0 1px 0 var(--line); }
+.od-group summary { cursor: pointer; padding: 9px 12px; font-weight: 600; font-size: 13px; color: var(--navy); }
+.od-list { list-style: none; margin: 0; padding: 0 12px 8px; }
+.od-list li { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; padding: 6px 0; border-top: 1px dashed var(--line); font-size: 12.5px; }
+.od-l { color: var(--slate); }
+.od-v { font-weight: 700; color: var(--navy); text-align: end; white-space: nowrap; }
+.od-v small { font-weight: 500; color: var(--slate); }
+.od-v em { display: block; font-style: normal; font-weight: 400; font-size: 11px; color: var(--slate); }
+.sec-open .hint a { color: var(--blue); }

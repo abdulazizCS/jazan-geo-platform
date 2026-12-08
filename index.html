@@ -88,6 +88,11 @@
         <div class="sec-head"><h2>مؤشرات الأداء</h2><span class="muted small">قيم افتراضية</span></div>
         <div class="kpis" id="kpis"></div>
       </section>
+      <section class="sec sec-open">
+        <div class="sec-head"><h2>مؤشرات رسمية للمنطقة</h2><span class="badge badge-ok">بيانات حقيقية</span></div>
+        <div id="openData"></div>
+        <p class="hint" id="openDataSrc"></p>
+      </section>
       <section class="sec sec-kpi">
         <div class="sec-head"><h2>التنبيهات والإجراءات</h2><span class="badge" id="alertCount">0</span></div>
         <ul class="alerts" id="alerts"></ul>
@@ -124,6 +129,7 @@
       <p>تصور تفاعلي للخريطة في <b>المنصة الجيومكانية المتكاملة لمنطقة جازان</b>، يوضح كيف تُعرض الطبقات المكانية والمؤشرات والتحليل المكاني ومساعد الأسئلة على خريطة واحدة لدعم القرار.</p>
       <h3>البيانات</h3>
       <ul>
+        <li><b>مؤشرات رسمية:</b> أرقام المنطقة في لوحة «مؤشرات رسمية للمنطقة» منقولة من «داتا السعودية» (وزارة الاقتصاد والتخطيط) مع سنة كل رقم، دون تعديل.</li>
         <li><b>حقيقية:</b> حدود منطقة جازان، وأحياء المدن الرئيسة، ومواقع مقار المحافظات الست عشرة ومدينة جازان — من بيانات العنوان الوطني المنشورة في مستودع <a href="https://github.com/homaily/Saudi-Arabia-Regions-Cities-and-Districts" target="_blank" rel="noopener">Saudi-Arabia-Regions-Cities-and-Districts</a>.</li>
         <li><b>افتراضية:</b> المشروعات والبلاغات والأصول والخدمات ونطاقات المخاطر والفرص الاستثمارية والمؤشرات؛ مولّدة عشوائيًا للعرض فقط ولا تمثل أي بيانات فعلية.</li>
         <li><b>الخرائط الأساسية:</b> OpenStreetMap وCARTO وEsri وOpenTopoMap، وفق شروط كل منها.</li>

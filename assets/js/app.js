@@ -433,6 +433,16 @@
   $('#tourBtn').addEventListener('click', () => showStep(0));
 
   // ------------------------------------------------------------ about, mobile sheets
+  // مؤشرات رسمية (داتا السعودية)
+  (function renderOpenData(){
+    const O = D.opendata; if (!O) return;
+    $('#openData').innerHTML = O.groups.map((g,i) => `
+      <details class="od-group"${i===0?' open':''}><summary>${g.title}</summary>
+        <ul class="od-list">${g.items.map(it => `<li><span class="od-l">${it.l}</span><span class="od-v">${it.v}${it.u?` <small>${it.u}</small>`:''}<em>${it.y}</em></span></li>`).join('')}</ul>
+      </details>`).join('');
+    $('#openDataSrc').innerHTML = `المصدر: <a href="${O._meta.url}" target="_blank" rel="noopener">داتا السعودية — وزارة الاقتصاد والتخطيط</a> (اطُّلع عليه ${O._meta.retrieved}). للمزيد: <a href="${O._meta.portal}" target="_blank" rel="noopener">بوابة البيانات المفتوحة</a>.`;
+  })();
+
   $('#aboutBtn').addEventListener('click', () => { $('#about').hidden = false; });
   $('#about').addEventListener('click', e => { if (e.target === $('#about') || e.target.closest('[data-close-modal]')) $('#about').hidden = true; });
   document.addEventListener('keydown', e => { if (e.key === 'Escape') { $('#about').hidden = true; } });
