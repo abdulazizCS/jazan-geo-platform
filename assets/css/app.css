@@ -245,3 +245,9 @@ body.touring .buffer-card { max-height: calc(100% - 290px); overflow-y: auto; }
 .od-v small { font-weight: 500; color: var(--slate); }
 .od-v em { display: block; font-style: normal; font-weight: 400; font-size: 11px; color: var(--slate); }
 .sec-open .hint a { color: var(--blue); }
+.gpop { display: block; font-size: 10.5px; color: var(--slate); font-weight: 400; margin-inline-start: 14px; }
+.od-bars { list-style: none; margin: 0; padding: 0 12px 8px; }
+.od-bars li { position: relative; display: flex; justify-content: space-between; padding: 4px 6px; font-size: 12px; margin-top: 3px; border-radius: 5px; overflow: hidden; }
+.od-bars li i { position: absolute; inset-block: 0; inset-inline-start: 0; background: rgba(1,102,170,.14); z-index: 0; }
+.od-bars li span, .od-bars li b { position: relative; z-index: 1; }
+.od-bars li b { color: var(--navy); }

@@ -186,7 +186,7 @@
 
   function renderGovList() {
     const P = DEMO.projects.filter(p => (!state.sector || p.sector === state.sector) && monthOf(p.start) <= state.month);
-    $('#govList').innerHTML = GOVS.map(g => `<li data-gov="${g.name}" class="${g.category === 'مقر الإمارة' ? 'capital ' : ''}${state.gov === g.name ? 'on' : ''}"><span><span class="dot"></span>${g.name}</span><span class="cnt" title="عدد المشروعات (افتراضية)">${P.filter(p => p.gov === g.name).length}</span></li>`).join('');
+    $('#govList').innerHTML = GOVS.map(g => `<li data-gov="${g.name}" class="${g.category === 'مقر الإمارة' ? 'capital ' : ''}${state.gov === g.name ? 'on' : ''}"><span><span class="dot"></span>${g.name}${g.pop2022?`<small class="gpop" title="السكان — تعداد 2022">${g.pop2022.toLocaleString('en-US')}</small>`:''}</span><span class="cnt" title="عدد المشروعات (افتراضية)">${P.filter(p => p.gov === g.name).length}</span></li>`).join('');
   }
   $('#govList').addEventListener('click', e => { const li = e.target.closest('li'); if (li) { setGov(state.gov === li.dataset.gov ? '' : li.dataset.gov); closeSheets(); } });
   $('#allGovBtn').addEventListener('click', () => setGov(''));
@@ -440,7 +440,9 @@
       <details class="od-group"${i===0?' open':''}><summary>${g.title}</summary>
         <ul class="od-list">${g.items.map(it => `<li><span class="od-l">${it.l}</span><span class="od-v">${it.v}${it.u?` <small>${it.u}</small>`:''}<em>${it.y}</em></span></li>`).join('')}</ul>
       </details>`).join('');
-    $('#openDataSrc').innerHTML = `المصدر: <a href="${O._meta.url}" target="_blank" rel="noopener">داتا السعودية — وزارة الاقتصاد والتخطيط</a> (اطُّلع عليه ${O._meta.retrieved}). للمزيد: <a href="${O._meta.portal}" target="_blank" rel="noopener">بوابة البيانات المفتوحة</a>.`;
+    const gp = GOVS.filter(g => g.pop2022).sort((x,y) => y.pop2022 - x.pop2022), mx = gp[0].pop2022;
+    $('#openData').insertAdjacentHTML('afterbegin', `<details class="od-group" open><summary>السكان حسب المحافظة (تعداد 2022)</summary><ul class="od-bars">${gp.map(g => `<li><span>${g.name}</span><i style="width:${Math.round(g.pop2022/mx*100)}%"></i><b>${g.pop2022.toLocaleString('en-US')}</b></li>`).join('')}</ul></details>`);
+    $('#openDataSrc').innerHTML = 'المصادر: ' + O._meta.sources.map(s => `<a href="${s.u}" target="_blank" rel="noopener">${s.n}</a>`).join('، ') + `. اطُّلع عليها ${O._meta.retrieved}. للمزيد: <a href="${O._meta.portal}" target="_blank" rel="noopener">بوابة البيانات المفتوحة</a>.`;
   })();
 
   $('#aboutBtn').addEventListener('click', () => { $('#about').hidden = false; });
