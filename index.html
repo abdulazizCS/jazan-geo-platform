@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>المنصة الجيومكانية المتكاملة لمنطقة جازان — نموذج أولي تفاعلي</title>
+  <meta name="description" content="نموذج أولي تفاعلي توضيحي للخريطة التفاعلية في المنصة الجيومكانية المتكاملة لمنطقة جازان. البيانات افتراضية عدا الحدود الإدارية ومقار المحافظات والأحياء.">
+  <meta name="theme-color" content="#013364">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='11' fill='%23013364'/%3E%3Cpath d='M12 6a4 4 0 0 0-4 4c0 3 4 8 4 8s4-5 4-8a4 4 0 0 0-4-4z' fill='%23FFBD59'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="assets/css/app.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" data-icon="world"></span>
+      <div class="brand-text">
+        <strong>المنصة الجيومكانية المتكاملة</strong>
+        <span>منطقة جازان</span>
+      </div>
+    </div>
+    <div class="search">
+      <span data-icon="search"></span>
+      <input id="searchInput" type="search" placeholder="ابحث عن محافظة أو حي أو مشروع…" autocomplete="off" aria-label="البحث">
+      <ul id="searchResults" class="search-results" role="listbox" hidden></ul>
+    </div>
+    <div class="top-actions">
+      <span class="demo-chip" title="البيانات افتراضية عدا الحدود الإدارية ومقار المحافظات والأحياء">نموذج أولي — بيانات افتراضية</span>
+      <button class="btn btn-gold" id="tourBtn"><span data-icon="play"></span><span>سيناريو عملي</span></button>
+      <button class="icon-btn" id="aboutBtn" aria-label="عن النموذج"><span data-icon="info"></span></button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <!-- right panel (RTL first) -->
+    <aside class="panel panel-right" id="panelRight" aria-label="المحافظات والطبقات">
+      <button class="sheet-close icon-btn" data-close aria-label="إغلاق"><span data-icon="x"></span></button>
+      <section class="sec">
+        <div class="sec-head"><h2>المحافظات</h2><button class="link" id="allGovBtn">كل المنطقة</button></div>
+        <ul class="gov-list" id="govList"></ul>
+      </section>
+      <section class="sec">
+        <div class="sec-head"><h2>الطبقات المكانية</h2></div>
+        <ul class="layer-list" id="layerList"></ul>
+      </section>
+      <section class="sec">
+        <div class="sec-head"><h2>الخريطة الأساسية</h2></div>
+        <div class="seg" id="basemapSeg"></div>
+      </section>
+      <section class="sec">
+        <div class="sec-head"><h2>التحليل المكاني</h2></div>
+        <div class="tool">
+          <button class="btn btn-outline wide" id="bufferBtn"><span data-icon="buffer"></span><span>تحليل النطاق (Buffer)</span></button>
+          <label class="range-label">نصف القطر: <b id="bufferKmLbl">3</b> كم</label>
+          <input type="range" id="bufferKm" min="1" max="15" step="0.5" value="3">
+          <p class="hint" id="bufferHint">فعّل الأداة ثم انقر على أي موقع في الخريطة لحصر ما يقع ضمن النطاق.</p>
+        </div>
+      </section>
+    </aside>
+
+    <!-- map -->
+    <section class="map-wrap">
+      <div class="filterbar" id="filterbar">
+        <label class="f">
+          <span>المحافظة</span>
+          <select id="fGov"><option value="">الكل</option></select>
+        </label>
+        <label class="f">
+          <span>القطاع</span>
+          <select id="fSector"><option value="">الكل</option></select>
+        </label>
+        <label class="f f-range">
+          <span>الفترة: حتى <b id="fMonthLbl">ديسمبر</b> 2026</span>
+          <input type="range" id="fMonth" min="1" max="12" value="12">
+        </label>
+        <button class="icon-btn" id="resetBtn" title="إعادة الضبط" aria-label="إعادة الضبط"><span data-icon="refresh"></span></button>
+      </div>
+      <div id="map" dir="ltr" aria-label="الخريطة التفاعلية لمنطقة جازان"></div>
+      <div class="legend" id="legend"></div>
+      <div class="buffer-card" id="bufferCard" hidden></div>
+      <aside class="drawer" id="drawer" hidden aria-live="polite"></aside>
+    </section>
+
+    <!-- left panel -->
+    <aside class="panel panel-left" id="panelLeft" aria-label="المؤشرات والمساعد">
+      <button class="sheet-close icon-btn" data-close aria-label="إغلاق"><span data-icon="x"></span></button>
+      <section class="sec sec-kpi">
+        <div class="sec-head"><h2>مؤشرات الأداء</h2><span class="muted small">قيم افتراضية</span></div>
+        <div class="kpis" id="kpis"></div>
+      </section>
+      <section class="sec sec-kpi">
+        <div class="sec-head"><h2>التنبيهات والإجراءات</h2><span class="badge" id="alertCount">0</span></div>
+        <ul class="alerts" id="alerts"></ul>
+      </section>
+      <section class="sec sec-ai">
+        <div class="sec-head"><h2><span data-icon="sparkles" class="gold"></span> المساعد المكاني</h2></div>
+        <div class="chat" id="chat"></div>
+        <div class="chips" id="chips"></div>
+        <form class="chat-form" id="chatForm">
+          <input id="chatInput" type="text" placeholder="اسأل عن المشروعات أو البلاغات أو محافظة…" autocomplete="off" aria-label="سؤال للمساعد">
+          <button class="icon-btn send" aria-label="إرسال"><span data-icon="send"></span></button>
+        </form>
+        <p class="hint">مساعد تجريبي يعمل بقواعد محددة داخل المتصفح لمحاكاة الفكرة، وليس نموذج ذكاء اصطناعي فعليًا.</p>
+      </section>
+    </aside>
+  </main>
+
+  <!-- mobile tab bar -->
+  <nav class="tabbar" id="tabbar" aria-label="التنقل">
+    <button data-sheet="" class="active"><span data-icon="map"></span><span>الخريطة</span></button>
+    <button data-sheet="layers"><span data-icon="layers"></span><span>الطبقات</span></button>
+    <button data-sheet="kpi"><span data-icon="dashboard"></span><span>المؤشرات</span></button>
+    <button data-sheet="ai"><span data-icon="sparkles"></span><span>المساعد</span></button>
+  </nav>
+
+  <!-- guided scenario -->
+  <div class="tour" id="tour" hidden role="dialog" aria-label="سيناريو عملي"></div>
+
+  <!-- about -->
+  <div class="modal" id="about" hidden role="dialog" aria-modal="true" aria-labelledby="aboutTitle">
+    <div class="modal-card">
+      <button class="icon-btn modal-x" data-close-modal aria-label="إغلاق"><span data-icon="x"></span></button>
+      <h2 id="aboutTitle">عن هذا النموذج الأولي</h2>
+      <p>تصور تفاعلي للخريطة في <b>المنصة الجيومكانية المتكاملة لمنطقة جازان</b>، يوضح كيف تُعرض الطبقات المكانية والمؤشرات والتحليل المكاني ومساعد الأسئلة على خريطة واحدة لدعم القرار.</p>
+      <h3>البيانات</h3>
+      <ul>
+        <li><b>حقيقية:</b> حدود منطقة جازان، وأحياء المدن الرئيسة، ومواقع مقار المحافظات الست عشرة ومدينة جازان — من بيانات العنوان الوطني المنشورة في مستودع <a href="https://github.com/homaily/Saudi-Arabia-Regions-Cities-and-Districts" target="_blank" rel="noopener">Saudi-Arabia-Regions-Cities-and-Districts</a>.</li>
+        <li><b>افتراضية:</b> المشروعات والبلاغات والأصول والخدمات ونطاقات المخاطر والفرص الاستثمارية والمؤشرات؛ مولّدة عشوائيًا للعرض فقط ولا تمثل أي بيانات فعلية.</li>
+        <li><b>الخرائط الأساسية:</b> OpenStreetMap وCARTO وEsri وOpenTopoMap، وفق شروط كل منها.</li>
+      </ul>
+      <h3>ما يمكن تجربته</h3>
+      <ul>
+        <li>تشغيل الطبقات وإيقافها، والتصفية حسب المحافظة والقطاع والفترة.</li>
+        <li>النقر على مشروع لعرض بطاقته ومتابعة إنجازه.</li>
+        <li>أداة تحليل النطاق لحصر ما يقع حول أي موقع.</li>
+        <li>سؤال المساعد، مثل: «المشروعات المتأخرة في أبو عريش».</li>
+        <li>زر «سيناريو عملي» لجولة من ست خطوات.</li>
+      </ul>
+      <p class="muted small">الخريطة توضيحية وليست مرجعًا مساحيًا رسميًا. لا تُستخدم أي شعارات رسمية.</p>
+    </div>
+  </div>
+
+  <script src="assets/vendor/leaflet/leaflet.js"></script>
+  <script src="assets/vendor/leaflet-heat/leaflet-heat.js"></script>
+  <script src="assets/js/icons.js"></script>
+  <script src="assets/data/data.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

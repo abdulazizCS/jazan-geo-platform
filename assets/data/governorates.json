@@ -1,0 +1,138 @@
+[
+{
+"id": 0,
+"name": "جازان",
+"name_en": "Jazan",
+"lat": 16.89672,
+"lon": 42.5536,
+"category": "مقر الإمارة"
+},
+{
+"id": 1,
+"name": "صبيا",
+"name_en": "Sabya",
+"lat": 17.1478,
+"lon": 42.63251,
+"category": "أ"
+},
+{
+"id": 2,
+"name": "أبو عريش",
+"name_en": "Abu Arish",
+"lat": 16.9651,
+"lon": 42.83114,
+"category": "أ"
+},
+{
+"id": 3,
+"name": "صامطة",
+"name_en": "Samtah",
+"lat": 16.60519,
+"lon": 42.94083,
+"category": "أ"
+},
+{
+"id": 4,
+"name": "الحرث",
+"name_en": "Al Harth",
+"lat": 16.78845,
+"lon": 43.22027,
+"category": "ب"
+},
+{
+"id": 5,
+"name": "ضمد",
+"name_en": "Damad",
+"lat": 17.10344,
+"lon": 42.78043,
+"category": "ب"
+},
+{
+"id": 6,
+"name": "الريث",
+"name_en": "Ar Rayth",
+"lat": 17.60222,
+"lon": 42.85833,
+"category": "ب"
+},
+{
+"id": 7,
+"name": "بيش",
+"name_en": "Baish",
+"lat": 17.37889,
+"lon": 42.54643,
+"category": "ب"
+},
+{
+"id": 8,
+"name": "فرسان",
+"name_en": "Farasan",
+"lat": 16.70909,
+"lon": 42.12693,
+"category": "ب"
+},
+{
+"id": 9,
+"name": "الدائر",
+"name_en": "Ad Dayer",
+"lat": 17.33246,
+"lon": 43.13628,
+"category": "ب"
+},
+{
+"id": 10,
+"name": "أحد المسارحة",
+"name_en": "Ahad Al Masarihah",
+"lat": 16.7081,
+"lon": 42.95146,
+"category": "ب"
+},
+{
+"id": 11,
+"name": "العيدابي",
+"name_en": "Al Aydabi",
+"lat": 17.23547,
+"lon": 42.94462,
+"category": "ب"
+},
+{
+"id": 12,
+"name": "العارضة",
+"name_en": "Al Aridah",
+"lat": 17.03897,
+"lon": 43.088,
+"category": "ب"
+},
+{
+"id": 13,
+"name": "الدرب",
+"name_en": "Ad Darb",
+"lat": 17.74143,
+"lon": 42.28269,
+"category": "ب"
+},
+{
+"id": 14,
+"name": "هروب",
+"name_en": "Harub",
+"lat": 17.43743,
+"lon": 42.89813,
+"category": "ب"
+},
+{
+"id": 15,
+"name": "فيفاء",
+"name_en": "Fayfa",
+"lat": 17.25683,
+"lon": 43.10539,
+"category": "ب"
+},
+{
+"id": 16,
+"name": "الطوال",
+"name_en": "At Tuwal",
+"lat": 16.52891,
+"lon": 42.96813,
+"category": "ب"
+}
+]
