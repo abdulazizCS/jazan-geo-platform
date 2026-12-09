@@ -46,6 +46,12 @@
       <section class="sec">
         <div class="sec-head"><h2>الخريطة الأساسية</h2></div>
         <div class="seg" id="basemapSeg"></div>
+        <p class="hint" id="gStatus" hidden></p>
+        <div class="gkey" id="gKeyBox" hidden>
+          <input id="gKeyInput" type="password" placeholder="مفتاح Google Maps API" autocomplete="off" dir="ltr">
+          <div class="row"><button class="btn btn-outline" id="gKeySave" type="button">حفظ وتفعيل</button><button class="link" id="gKeyClear" type="button">حذف المفتاح</button></div>
+          <p class="hint">يُحفظ المفتاح في متصفحك فقط. قيّده بنطاق هذا الموقع (HTTP referrer) وبواجهة Maps JavaScript API.</p>
+        </div>
       </section>
       <section class="sec">
         <div class="sec-head"><h2>التحليل المكاني</h2></div>
@@ -148,6 +154,8 @@
 
   <script src="assets/vendor/leaflet/leaflet.js"></script>
   <script src="assets/vendor/leaflet-heat/leaflet-heat.js"></script>
+  <script src="assets/vendor/googlemutant/Leaflet.GoogleMutant.js"></script>
+  <script src="assets/js/config.js"></script>
   <script src="assets/js/icons.js"></script>
   <script src="assets/data/data.js"></script>
   <script src="assets/js/app.js"></script>

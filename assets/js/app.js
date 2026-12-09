@@ -43,15 +43,53 @@
   const boundaryLine = L.geoJSON(D.boundary, { pane: 'bound', interactive: false, style: { color: COL.ice, weight: 1.6, opacity: .95, fill: false } });
   const REGION_BOUNDS = boundaryLine.getBounds();
 
+  // ---- خرائط Google (اختيارية، بمفتاح المستخدم نفسه؛ لا يُحفظ أي مفتاح في المستودع)
+  const GKEY = 'jgp.googleMapsKey';
+  const gGet = () => { try { return localStorage.getItem(GKEY) || (window.JGP_CONFIG && window.JGP_CONFIG.googleMapsKey) || ''; } catch (e) { return (window.JGP_CONFIG && window.JGP_CONFIG.googleMapsKey) || ''; } };
+  const gSet = v => { try { v ? localStorage.setItem(GKEY, v) : localStorage.removeItem(GKEY); } catch (e) {} };
+  let gLoading = null;
+  function loadGoogle(key) {
+    if (window.google && window.google.maps) return Promise.resolve();
+    if (gLoading) return gLoading;
+    gLoading = new Promise((res, rej) => {
+      window.__jgpGmOk = () => res();
+      window.gm_authFailure = () => { gLoading = null; rej(new Error('auth')); };
+      const s = document.createElement('script');
+      s.src = `https://maps.googleapis.com/maps/api/js?key=${encodeURIComponent(key)}&language=ar&region=SA&loading=async&callback=__jgpGmOk`;
+      s.async = true; s.onerror = () => { gLoading = null; rej(new Error('load')); };
+      document.head.appendChild(s);
+    });
+    return gLoading;
+  }
+  const GOOGLE = { g_road: ['قوقل: طرق', 'roadmap', ['#0B2A4A', .2]], g_sat: ['قوقل: أقمار', 'satellite', ['#011B38', .4]], g_hyb: ['قوقل: هجين', 'hybrid', ['#011B38', .4]], g_ter: ['قوقل: تضاريس', 'terrain', ['#0B2A4A', .2]] };
+  Object.entries(GOOGLE).forEach(([k, [lbl, type, mask]]) => { BASES[k] = { lbl, google: type, mask, layer: null }; });
+
+  function gStatus(msg, bad) { const el = $('#gStatus'); if (el) { el.textContent = msg; el.className = 'hint' + (bad ? ' bad' : ''); el.hidden = !msg; } }
   function setBase(key) {
-    Object.values(BASES).forEach(b => map.removeLayer(b.layer));
+    const b = BASES[key];
+    if (b.google) {
+      const k = gGet();
+      if (!k) { gStatus('أدخل مفتاح Google Maps API لتفعيل خرائط قوقل.', true); $('#gKeyBox').hidden = false; return; }
+      gStatus('جارٍ تحميل خرائط قوقل…');
+      return loadGoogle(k).then(() => {
+        if (!b.layer) b.layer = L.gridLayer.googleMutant({ type: b.google, maxZoom: 20 });
+        gStatus(''); applyBase(key);
+      }).catch(() => gStatus('تعذر تحميل خرائط قوقل. تحقق من المفتاح، ومن تفعيل Maps JavaScript API، ومن أن قيود النطاق (HTTP referrer) تسمح بهذا الموقع.', true));
+    }
+    applyBase(key);
+  }
+  function applyBase(key) {
+    Object.values(BASES).forEach(b => b.layer && map.removeLayer(b.layer));
     BASES[key].layer.addTo(map);
     const [c, o] = BASES[key].mask; mask.setStyle({ fillColor: c, fillOpacity: o });
     state.base = key;
     $$('#basemapSeg button').forEach(b => b.classList.toggle('on', b.dataset.k === key));
   }
-  $('#basemapSeg').innerHTML = Object.entries(BASES).map(([k, b]) => `<button data-k="${k}">${b.lbl}</button>`).join('');
+  $('#basemapSeg').innerHTML = Object.entries(BASES).map(([k, b]) => `<button data-k="${k}"${b.google ? ' class="gbtn"' : ''}>${b.lbl}</button>`).join('');
   $('#basemapSeg').addEventListener('click', e => { const b = e.target.closest('button'); if (b) setBase(b.dataset.k); });
+  $('#gKeySave').addEventListener('click', () => { const v = $('#gKeyInput').value.trim(); if (!v) return; gSet(v); $('#gKeyBox').hidden = true; $('#gKeyInput').value = ''; setBase(state.pendingG || 'g_road'); });
+  $('#gKeyClear').addEventListener('click', () => { gSet(''); gStatus('حُذف المفتاح من هذا المتصفح.'); });
+  $('#basemapSeg').addEventListener('click', e => { const b = e.target.closest('button'); if (b && BASES[b.dataset.k].google) state.pendingG = b.dataset.k; }, true);
 
   // ------------------------------------------------------------ admin layers (real data)
   const districtIndex = [];
